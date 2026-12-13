@@ -1,3 +1,6 @@
 # .NET build outputs
 bin/
 obj/
+
+# Default Nix build output link
+result

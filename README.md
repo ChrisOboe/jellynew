@@ -10,7 +10,9 @@ Build from source with the .NET 10 SDK:
 dotnet build --configuration Release
 ```
 
-Stop Jellyfin, create a `Jellynew` directory inside its server-side `plugins` directory, and copy `bin/Release/net10.0/Jellyfin.Plugin.Jellynew.dll` there. Start Jellyfin and confirm **Jellynew** appears in Dashboard → Plugins. See [Jellyfin's plugin documentation](https://jellyfin.org/docs/general/server/plugins/) for installation paths.
+On x86-64 Linux, `nix build` also builds from source and puts the DLL and `meta.json` manifest in `result/`. Other flakes can consume `packages.x86_64-linux.default`.
+
+Stop Jellyfin, create a `Jellynew` directory inside its server-side `plugins` directory, and copy `bin/Release/net10.0/Jellyfin.Plugin.Jellynew.dll` there (or copy both files from the Nix build, keeping `meta.json` writable by Jellyfin). Start Jellyfin and confirm **Jellynew** appears in Dashboard → Plugins. See [Jellyfin's plugin documentation](https://jellyfin.org/docs/general/server/plugins/) for installation paths.
 
 Run **Scan Media Library** under Dashboard → Scheduled Tasks before replacing files. The first full scan records the dates Jellyfin currently has. Jellynew cannot recover dates that Jellyfin already lost before that scan.
 
